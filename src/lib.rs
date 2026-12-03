@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS-mintnanny: mintnanny component model.
 //!
 //! Real implementation: mintnanny_items, events, validation, deterministic storage.

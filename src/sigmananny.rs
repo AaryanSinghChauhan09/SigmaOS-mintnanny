@@ -1,6 +1,6 @@
 //! SigmaNanny - Parental Controls and Content Filtering
 //!
-//! Inspired by Linux Mint's MintNanny, this module provides comprehensive parental
+//! SigmaOS-native component's MintNanny, this module provides comprehensive parental
 //! controls including content filtering, time limits, and usage tracking.
 
 
