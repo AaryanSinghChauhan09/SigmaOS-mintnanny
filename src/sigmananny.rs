@@ -3,7 +3,6 @@
 //! SigmaOS-native component's MintNanny, this module provides comprehensive parental
 //! controls including content filtering, time limits, and usage tracking.
 
-
 extern crate alloc;
 use alloc::collections::BTreeMap;
 use alloc::string::String;
@@ -55,11 +54,7 @@ pub struct UsageRecord {
 impl UsageRecord {
     /// Create a new usage record
     pub fn new(user_id: String, application: String, start_time: u64, end_time: u64) -> Self {
-        let duration = if end_time > start_time {
-            end_time - start_time
-        } else {
-            0
-        };
+        let duration = end_time.saturating_sub(start_time);
 
         Self {
             user_id,
@@ -166,11 +161,7 @@ impl TimeLimit {
 
     /// Get remaining time
     pub fn remaining_seconds(&self) -> u64 {
-        if self.used_seconds >= self.limit_seconds {
-            0
-        } else {
-            self.limit_seconds - self.used_seconds
-        }
+        self.limit_seconds.saturating_sub(self.used_seconds)
     }
 
     /// Enable limit
