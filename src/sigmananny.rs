@@ -9,7 +9,7 @@ use alloc::string::String;
 use core::sync::atomic::{AtomicBool, Ordering};
 
 /// Filter category enumeration
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum FilterCategory {
     AdultContent,
     Gambling,
@@ -23,7 +23,7 @@ pub enum FilterCategory {
 }
 
 /// Filter action enumeration
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum FilterAction {
     Block,
     Warn,
@@ -33,7 +33,7 @@ pub enum FilterAction {
 }
 
 /// Time limit type enumeration
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum TimeLimitType {
     Daily,
     Weekly,
@@ -42,7 +42,7 @@ pub enum TimeLimitType {
 }
 
 /// Usage record data structure
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct UsageRecord {
     pub user_id: String,
     pub application: String,
@@ -67,7 +67,7 @@ impl UsageRecord {
 }
 
 /// Content filter rule data structure
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct FilterRule {
     pub rule_id: String,
     pub category: FilterCategory,
@@ -113,7 +113,7 @@ impl FilterRule {
 }
 
 /// Time limit data structure
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct TimeLimit {
     pub limit_id: String,
     pub user_id: String,
@@ -394,6 +394,63 @@ impl SigmaNanny {
     /// Get usage record count
     pub fn usage_record_count(&self) -> usize {
         self.usage_records.len()
+    }
+}
+
+impl SigmaNanny {
+    /// Persist rules, limits, and usage records as JSON.
+    pub fn save_to(&self, path: &std::path::Path) -> Result<(), String> {
+        #[derive(serde::Serialize)]
+        struct Persist<'a> {
+            filter_rules: Vec<&'a FilterRule>,
+            time_limits: Vec<&'a TimeLimit>,
+            usage_records: &'a [UsageRecord],
+        }
+        let p = Persist {
+            filter_rules: self.filter_rules.values().collect(),
+            time_limits: self.time_limits.values().collect(),
+            usage_records: &self.usage_records,
+        };
+        let json = serde_json::to_string_pretty(&p).map_err(|e| e.to_string())?;
+        if let Some(parent) = path.parent() {
+            std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+        }
+        let mut tmp = path.as_os_str().to_os_string();
+        tmp.push(".tmp");
+        let tmp = std::path::PathBuf::from(tmp);
+        std::fs::write(&tmp, json).map_err(|e| e.to_string())?;
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            std::fs::set_permissions(&tmp, std::fs::Permissions::from_mode(0o600))
+                .map_err(|e| e.to_string())?;
+        }
+        std::fs::rename(&tmp, path).map_err(|e| e.to_string())
+    }
+
+    /// Load persisted state; missing file yields an empty manager.
+    pub fn load_from(path: &std::path::Path) -> Result<Self, String> {
+        #[derive(serde::Deserialize)]
+        struct Persist {
+            filter_rules: Vec<FilterRule>,
+            time_limits: Vec<TimeLimit>,
+            usage_records: Vec<UsageRecord>,
+        }
+        let text = match std::fs::read_to_string(path) {
+            Ok(t) => t,
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(Self::new()),
+            Err(e) => return Err(e.to_string()),
+        };
+        let p: Persist = serde_json::from_str(&text).map_err(|e| e.to_string())?;
+        let mut nanny = Self::new();
+        for r in p.filter_rules {
+            nanny.filter_rules.insert(r.rule_id.clone(), r);
+        }
+        for l in p.time_limits {
+            nanny.time_limits.insert(l.limit_id.clone(), l);
+        }
+        nanny.usage_records = p.usage_records;
+        Ok(nanny)
     }
 }
 
