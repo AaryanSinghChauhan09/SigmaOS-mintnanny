@@ -717,7 +717,7 @@ mod tests {
 
     #[test]
     fn test_global_instance() {
-        let _guard = GLOBAL_TEST_LOCK.lock().unwrap();
+        let _guard = GLOBAL_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         init_sigmananny();
 
         assert!(get_sigmananny().is_some());
@@ -731,7 +731,7 @@ mod tests {
 
     #[test]
     fn test_convenience_add_filter_rule() {
-        let _guard = GLOBAL_TEST_LOCK.lock().unwrap();
+        let _guard = GLOBAL_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         init_sigmananny();
 
         let rule = FilterRule::new(
@@ -752,7 +752,7 @@ mod tests {
 
     #[test]
     fn test_convenience_check_content() {
-        let _guard = GLOBAL_TEST_LOCK.lock().unwrap();
+        let _guard = GLOBAL_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         init_sigmananny();
 
         let rule = FilterRule::new(
