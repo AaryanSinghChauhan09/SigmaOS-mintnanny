@@ -1,5 +1,7 @@
 //! mintnanny — backend-dispatch library.
 #![forbid(unsafe_code)]
+pub mod sigmananny;
+
 use std::ffi::OsString;
 use std::path::PathBuf;
 use std::process::{Command, ExitStatus};
