@@ -1,6 +1,6 @@
 ---
 name: sigmaos-mintnanny-maintenance
-description: Maintain SigmaOS-mintnanny (system): Mint nanny component for SigmaOS
+description: "Maintain SigmaOS-mintnanny (system): Mint nanny component for SigmaOS"
 ---
 
 # SigmaOS-mintnanny Maintenance & Parity Skill
