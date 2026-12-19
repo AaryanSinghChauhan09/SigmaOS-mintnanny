@@ -1,10 +1,23 @@
-// Integration test for SigmaOS-mintnanny
-// Verifies the crate builds and links as a dependency.
-#![allow(unused_imports)]
+// SPDX-License-Identifier: GPL-3.0-or-later
+#![forbid(unsafe_code)]
 
-use mintnanny as _;
+use mintnanny::sigmananny::{FilterAction, FilterCategory, FilterRule};
 
 #[test]
-fn crate_links_and_runs() {
-    assert_eq!(2 + 2, 4);
+fn filter_rule_enable_disable_toggle() {
+    // Arrange
+    let mut rule = FilterRule::new(
+        "r1".to_string(),
+        FilterCategory::AdultContent,
+        "example.invalid".to_string(),
+        FilterAction::Block,
+        "Block test domain".to_string(),
+    );
+
+    // Act & Assert
+    assert!(rule.is_enabled());
+    rule.disable();
+    assert!(!rule.is_enabled());
+    rule.enable();
+    assert!(rule.is_enabled());
 }

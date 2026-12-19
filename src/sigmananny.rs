@@ -1,7 +1,8 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaNanny - Parental Controls and Content Filtering
 //!
-//! SigmaOS-native component's MintNanny, this module provides comprehensive parental
-//! controls including content filtering, time limits, and usage tracking.
+//! SigmaOS-native parental controls module providing content filtering,
+//! time limits, and usage tracking.
 
 extern crate alloc;
 use alloc::collections::BTreeMap;
