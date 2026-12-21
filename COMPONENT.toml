@@ -7,7 +7,7 @@ description = "mintnanny backend-dispatch wrapper - Mint nanny rules engine CLI"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-mintnanny"]
 depends_on = ["SigmaOS-system"]
 
 [maturity]
