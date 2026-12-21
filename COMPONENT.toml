@@ -3,7 +3,7 @@ name = "SigmaOS-mintnanny"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "Mint nanny component for SigmaOS"
+description = "mintnanny backend-dispatch wrapper - Mint nanny rules engine CLI"
 upstream = []
 
 [contract]
