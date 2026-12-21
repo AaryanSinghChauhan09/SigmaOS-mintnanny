@@ -1,6 +1,6 @@
 # SigmaOS-mintnanny Component Wiki
 
-Mint nanny component for SigmaOS
+mintnanny backend-dispatch wrapper - Mint nanny rules engine CLI
 
 ## Component contract
 
