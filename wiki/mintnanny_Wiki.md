@@ -4,7 +4,7 @@ mintnanny backend-dispatch wrapper - Mint nanny rules engine CLI
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-mintnanny`
 - **Depends on:** SigmaOS-system
 - **Maturity:** Implemented
 - **Language:** rust
