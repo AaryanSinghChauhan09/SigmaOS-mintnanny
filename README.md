@@ -1,6 +1,6 @@
 # SigmaOS-mintnanny
 
-- **Description:** Mint nanny component for SigmaOS
+- **Description:** mintnanny backend-dispatch wrapper - Mint nanny rules engine CLI
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 3 source file(s), ~863 non-empty LOC
 - **Tests:** `tests/` present
