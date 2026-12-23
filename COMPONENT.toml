@@ -4,6 +4,7 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "mintnanny backend-dispatch wrapper - Mint nanny rules engine CLI"
+license = "GPL-3.0-or-later"
 upstream = []
 
 [contract]
